@@ -1,11 +1,11 @@
 #!/bin/bash
 # Sets up a new Mac:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/sangeeth-manjadi/macstrap/main/install.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/ssmjdi/macstrap/main/install.sh)"
 #
 # This only installs mise and downloads macstrap. bin/macstrap does the rest.
 set -euo pipefail
 
-REPO="sangeeth-manjadi/macstrap"
+REPO="ssmjdi/macstrap"
 
 fail() {
   echo "macstrap: $1" >&2
