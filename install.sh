@@ -1,11 +1,11 @@
 #!/bin/bash
 # Sets up a new Mac:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/OWNER/macstrap/main/install.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/sangeeth-manjadi/macstrap/main/install.sh)"
 #
 # This only installs mise and downloads macstrap. bin/macstrap does the rest.
 set -euo pipefail
 
-REPO="OWNER/macstrap"
+REPO="sangeeth-manjadi/macstrap"
 
 fail() {
   echo "macstrap: $1" >&2
@@ -27,7 +27,6 @@ main() {
     dir="${MACSTRAP_DIR:-$HOME/.macstrap}"
     # Once macstrap has made this a git checkout, it updates itself.
     if [[ ! -d "$dir/.git" ]]; then
-      [[ "$REPO" != OWNER/* ]] || fail "set REPO in install.sh to the GitHub repository first"
       echo "Downloading macstrap to $dir"
       mkdir -p "$dir"
       { curl -fsSL "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar -xz --strip-components 1 -C "$dir"; } 2>&1 | tee -a "$log"

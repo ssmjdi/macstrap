@@ -5,7 +5,7 @@ Sets up a Mac the way I like it: programs, config files and macOS settings. Appl
 ## New Mac
 
 ```sh
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/OWNER/macstrap/main/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/sangeeth-manjadi/macstrap/main/install.sh)"
 ```
 
 This installs [mise](https://mise.jdx.dev), uses it to get bun, downloads this repo to `~/.macstrap`, and starts
