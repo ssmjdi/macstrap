@@ -1,0 +1,7 @@
+{
+  "buffer_font_family": "Hack",
+  "terminal": {
+    "font_family": "Hack Nerd Font",
+    "shell": { "program": "fish" }
+  }
+}

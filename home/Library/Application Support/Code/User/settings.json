@@ -1,0 +1,5 @@
+{
+  "editor.fontFamily": "Hack",
+  "terminal.integrated.fontFamily": "Hack Nerd Font",
+  "terminal.integrated.defaultProfile.osx": "fish"
+}

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Runs macstrap from any folder, with the bun version it was written for.
+set -euo pipefail
+
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+repo="${self%/bin/macstrap}"
+mise="$HOME/.local/bin/mise"
+bun_tool="bun@$(<"$repo/.bun-version")"
+export MACSTRAP_CWD="$PWD"
+
+# Everything after this script has its own log. See src/core/log.ts.
+log="$HOME/Library/Logs/macstrap/bootstrap.log"
+mkdir -p "${log%/*}"
+logged() {
+  echo "[$(date '+%F %T')] \$ $*" >>"$log"
+  "$@" 2>&1 | tee -a "$log"
+}
+
+# From /, so that no project's mise.toml gets involved.
+cd /
+if ! bun_dir="$("$mise" where "$bun_tool" 2>/dev/null)"; then
+  logged "$mise" install "$bun_tool"
+  bun_dir="$("$mise" where "$bun_tool")"
+fi
+
+cd "$repo"
+if ! cmp -s bun.lock node_modules/.installed.lock; then
+  logged "$bun_dir/bin/bun" install --frozen-lockfile
+  cp bun.lock node_modules/.installed.lock
+fi
+exec "$bun_dir/bin/bun" src/main.ts "$@"

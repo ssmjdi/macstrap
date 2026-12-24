@@ -1,0 +1,35 @@
+# Defaults for every Mac. To change one on a single Mac, put it in
+# macstrap.local.toml, which isn't committed. `macstrap setup` writes that file.
+#
+# Programs are chosen in src/profiles.ts, not here.
+
+profile = "default"
+
+[user]
+name = "Sangeeth Sudheer"
+username = "sangeeth"
+shell = "fish" # or "zsh"
+
+[git]
+email = "sangeeth+git@manjadi.systems"
+ssh_agent = "1password" # or "system"
+signing = "ssh" # or "off"
+signing_provider = "1password" # or "system"
+# The public key to sign with. When empty, macstrap uses the key in 1Password's SSH agent.
+signing_key = ""
+
+[machine]
+# hostname = "my-mac" (asked during setup)
+macos = "default" # or "performance"
+app_store = true # Xcode and other App Store apps
+# macOS asks "are you sure you want to open it?" once for each downloaded app.
+# "trust-notarized" stops that for Homebrew apps that Apple has notarized.
+first_open = "ask"
+
+[app_store]
+# Where 1Password keeps your Apple Account password: op://vault/item/field. This is only its address.
+# macstrap copies the password for you to paste when you sign in to the App Store. Leave empty to type it yourself.
+password = "op://kedkpxt747jzhkucjpuj3x3rey/kt4xxym5z4bfkhfh7iaj2hm3hy/password"
+
+[programs]
+exclude = [] # Program ids, as shown by `macstrap status`

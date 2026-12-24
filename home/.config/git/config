@@ -1,0 +1,5 @@
+# Shared git preferences. macstrap writes your name, email and signing key to ~/.gitconfig.
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true

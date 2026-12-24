@@ -1,0 +1,22 @@
+# Used by macstrap to link config files and schedule updates.
+# The tools themselves are listed in src/catalog.ts.
+
+[settings]
+dotfiles.root = "{{ config_root }}"
+
+# Every file in home/ is linked to the same place in ~.
+[dotfile_groups.home]
+root = "home"
+
+[bootstrap]
+dotfile_groups = ["home"]
+
+# Upgrades the global mise tools every Monday at noon, or at the next wake after that.
+[bootstrap.macos.launchd.agents.tool-updates]
+program = "~/.local/bin/mise"
+args = ["upgrade", "--global", "--yes"]
+environment = { PATH = "{{ env.HOME }}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+working_directory = "~"
+start_calendar_interval = { weekday = 1, hour = 12, minute = 0 }
+stdout_path = "~/Library/Logs/macstrap/tool-updates.log"
+stderr_path = "~/Library/Logs/macstrap/tool-updates.log"
