@@ -59,7 +59,7 @@ export const codex = new OfficialInstaller("codex", {
   updateArgs: ["update"],
   files: [".local/bin/codex", ".local/bin/codex-code-mode-host", ".codex/packages"],
 });
-export const antigravity = new OfficialInstaller("antigravity-cli", {
+export const antigravityCli = new OfficialInstaller("antigravity-cli", {
   name: "Antigravity CLI",
   url: "https://antigravity.google/cli/install.sh",
   binary: ".local/bin/agy",
@@ -83,7 +83,7 @@ export const pi = new OfficialInstaller("pi", {
   updateArgs: ["update", "self"],
   files: [".local/bin/pi", ".pi/agent/bin/pi"],
 });
-export const codingAgents = [claudeCode, codex, antigravity, openCode, pi];
+export const codingAgents = [claudeCode, codex, antigravityCli, openCode, pi];
 
 // Mac apps
 export const onePassword = new BrewCask("1password", { name: "1Password", checkpoints: { after: onePasswordAgent } });
@@ -146,6 +146,16 @@ export const claude = new DownloadedApp("claude", {
   ),
   team: "Q6L2SF6YDW",
 });
+// Antigravity IDE, Google's code editor, is a separate app.
+export const antigravity = new DownloadedApp("antigravity", {
+  name: "Antigravity",
+  // From app-update.yml inside the app.
+  from: updateFeed(
+    "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-mac.yml",
+    /https:\/\/storage\.googleapis\.com\/antigravity-public\/antigravity-hub\/[\d.-]+\/darwin-arm\/Antigravity\.zip/,
+  ),
+  team: "EQHXZ8M8AV",
+});
 // Unreal Engine for Mac only comes through this launcher, once you've signed in to it.
 export const epicGamesLauncher = new DownloadedApp("epic-games-launcher", {
   name: "Epic Games Launcher",
@@ -156,7 +166,7 @@ export const epicGamesLauncher = new DownloadedApp("epic-games-launcher", {
 export const apps = [
   onePassword, onePasswordCli, raycast, vlc, iina, blender, vsCode, zed, androidStudio, chrome, firefox, iterm2, rex,
   tailscale, protonVpn, hyperkey, altTab, stremio, granola, hex, figma, amphetamine, t3Code, chatGpt, claude,
-  epicGamesLauncher,
+  antigravity, epicGamesLauncher,
 ];
 
 // Apple's developer apps
