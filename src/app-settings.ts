@@ -5,6 +5,7 @@ import { OpenAtLogin } from "./settings/open-at-login.ts";
 import { MacPreference, Preferences } from "./settings/preferences.ts";
 import { RaycastHotkey } from "./settings/raycast-hotkey.ts";
 import { SpotlightShortcut } from "./settings/spotlight-shortcut.ts";
+import { SwitchbladeSettings } from "./settings/switchblade-settings.ts";
 import { XcodeFont } from "./settings/xcode-font.ts";
 
 // How Mac apps are set up. Only what differs from each app's defaults is listed.
@@ -65,6 +66,25 @@ export const raycastSettings = [
   }),
   new SpotlightShortcut(),
   new RaycastHotkey(),
+];
+
+// Its glass style and widgets are in home/. Without a K row, it opens with Cmd+Space if Spotlight doesn't use that.
+export const switchbladeSettings = [
+  new SwitchbladeSettings(
+    [
+      "B\t1", // Menu bar icon
+      "C\t2", // Copper accent colour
+      "CT\t1", // Its own Cmd+Tab window switcher
+      "FS\t0", // Files only show up in Search Files
+      // 15 is Ctrl+Option+Cmd+Shift. After it come the key's code and the label to show.
+      "H\tcmd:window_left_half\t15\t123\t✦⇧←",
+      "H\tcmd:window_right_half\t15\t124\t✦⇧→",
+      "H\tcmd:window_top_half\t15\t126\t✦⇧↑",
+      "H\tcmd:window_bottom_half\t15\t125\t✦⇧↓",
+      "H\tcmd:window_maximize\t15\t36\t✦⇧↵",
+    ],
+    "window shortcuts, its Cmd+Tab switcher, Copper accent, menu bar icon, and no files in the main search",
+  ),
 ];
 
 export const vlcSettings = [updatesOnly("VLC", "org.videolan.vlc")];

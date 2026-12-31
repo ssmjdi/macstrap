@@ -7,6 +7,7 @@ import { Report } from "../src/core/report.ts";
 import { sudoRule } from "../src/core/sudo.ts";
 import { profileFor } from "../src/profiles.ts";
 import { MacPreference } from "../src/settings/preferences.ts";
+import { mergeRows } from "../src/settings/switchblade-settings.ts";
 
 class FakeProgram extends Program {
   readonly source = "test";
@@ -163,4 +164,20 @@ test("1Password is set up before anything that could need it", () => {
   const order = ids(profileFor(parseConfig(defaults)));
   expect(order.indexOf("1password-cli")).toBeLessThan(order.indexOf("git"));
   expect(order.indexOf("1password-cli")).toBeLessThan(5);
+});
+
+describe("Switchblade's mergeRows", () => {
+  const header = "# switchblade-overrides v2";
+  const left = "H\tcmd:window_left_half\t15\t123\t✦⇧←";
+
+  test("replaces the same settings and hotkeys, and keeps the rest", () => {
+    const current = [header, "P\tapp:/A.app\t0", "H\tcmd:clipboard\t3\t9\t⌘⇧V", "H\tcmd:window_left_half\t13\t123\t✦←", "CT\t0", ""].join("\n");
+    expect(mergeRows(current, ["CT\t1", left]).split("\n")).toEqual([
+      header, "P\tapp:/A.app\t0", "H\tcmd:clipboard\t3\t9\t⌘⇧V", "CT\t1", left, "",
+    ]);
+  });
+
+  test("starts a new file with the header Switchblade expects", () => {
+    expect(mergeRows("", ["CT\t1"])).toBe(`${header}\nCT\t1\n`);
+  });
 });

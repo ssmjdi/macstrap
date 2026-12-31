@@ -1,6 +1,6 @@
 import {
   altTabSettings, amphetamineSettings, androidStudioSettings, codexSettings, hyperkeySettings, iinaSettings, iterm2Settings,
-  raycastSettings, rexSettings, t3CodeSettings, vlcSettings, xcodeSettings,
+  raycastSettings, rexSettings, switchbladeSettings, t3CodeSettings, vlcSettings, xcodeSettings,
 } from "./app-settings.ts";
 import { onePasswordAgent, onePasswordCommandLine, tailscaleExtension, unrealEngine, xcodeLicence } from "./checkpoints.ts";
 import { accessibility, screenRecording } from "./core/permission.ts";
@@ -98,6 +98,11 @@ export const raycast = new BrewCask("raycast", {
   settings: raycastSettings,
   permissions: [accessibility],
 });
+export const switchblade = new BrewCask("anomalyco/tap/switchblade", {
+  name: "Switchblade",
+  settings: switchbladeSettings,
+  permissions: [accessibility],
+});
 export const vlc = new BrewCask("vlc", { name: "VLC", settings: vlcSettings });
 export const iina = new BrewCask("iina", { name: "IINA", settings: iinaSettings });
 export const blender = new BrewCask("blender", { name: "Blender" });
@@ -165,8 +170,8 @@ export const epicGamesLauncher = new DownloadedApp("epic-games-launcher", {
   checkpoints: { last: unrealEngine },
 });
 export const apps = [
-  onePassword, onePasswordCli, raycast, vlc, iina, blender, vsCode, zed, androidStudio, chrome, firefox, iterm2, rex,
-  tailscale, protonVpn, hyperkey, altTab, stremio, granola, hex, figma, amphetamine, t3Code, chatGpt, claude,
+  onePassword, onePasswordCli, raycast, switchblade, vlc, iina, blender, vsCode, zed, androidStudio, chrome, firefox,
+  iterm2, rex, tailscale, protonVpn, hyperkey, altTab, stremio, granola, hex, figma, amphetamine, t3Code, chatGpt, claude,
   antigravity, epicGamesLauncher,
 ];
 

@@ -2,3 +2,8 @@ node_modules/
 .DS_Store
 macstrap.local.toml
 .repo
+
+# Switchblade keeps a password and API keys here, and writes temporary files next to the ones that are linked.
+home/.config/switchblade/opencode.password
+home/.config/switchblade/gif.tsv
+home/.config/switchblade/*.tmp.*
