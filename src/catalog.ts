@@ -11,6 +11,7 @@ import { BrewCask, BrewFormula } from "./programs/homebrew.ts";
 import { MiseTool } from "./programs/mise.ts";
 import { OfficialInstaller } from "./programs/official-installer.ts";
 import { GitIdentity, GitSigning } from "./settings/git.ts";
+import { SecretScan } from "./settings/secret-scan.ts";
 
 // Developer tools. Only Node has LTS releases, so the rest follow their newest stable version.
 export const bun = new MiseTool("bun", "latest", { name: "Bun" });
@@ -34,8 +35,11 @@ export const fd = new BrewFormula("fd");
 export const fzf = new BrewFormula("fzf");
 export const neovim = new BrewFormula("neovim", { name: "Neovim" });
 export const gh = new BrewFormula("gh", { name: "GitHub CLI" });
+// Scans each commit to this repo for secrets. Betterleaks is by the author of Gitleaks, which now only gets security fixes.
+export const betterleaks = new BrewFormula("betterleaks", { name: "Betterleaks" });
+export const lefthook = new BrewFormula("lefthook", { name: "Lefthook", needs: [git, betterleaks], settings: [new SecretScan()] });
 export const ghStack = new GhExtension(gh, "github/gh-stack");
-export const commandLine = [fish, git, ffmpeg, watchman, eza, bat, zoxide, ripgrep, fd, fzf, neovim, gh, ghStack];
+export const commandLine = [fish, git, ffmpeg, watchman, eza, bat, zoxide, ripgrep, fd, fzf, neovim, gh, ghStack, lefthook];
 
 // Fonts
 export const hackFont = new BrewCask("font-hack", { name: "Hack" });

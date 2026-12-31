@@ -1,0 +1,20 @@
+# Betterleaks' own rules, plus one for this repo. Run on each commit by lefthook.yml.
+
+# A 1Password reference is only an address.
+filter = '''
+finding.secret startsWith "op://"
+'''
+
+[extend]
+useDefault = true
+
+# Apps that save their settings through a link into home/ can write paths that say who you are and what you work on.
+[[rules]]
+id = "home-folder-path"
+description = "A full path into someone's home folder. Use ~ or $HOME instead."
+regex = '''/Users/([A-Za-z0-9._-]+)/[^\s"']+'''
+path = '''^home/'''
+keywords = ["/users/"]
+filter = '''
+finding.secret == "Shared"
+'''

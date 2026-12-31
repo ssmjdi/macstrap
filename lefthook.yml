@@ -1,0 +1,10 @@
+# Refuse to commit if lefthook is missing, instead of skipping the scan.
+assert_lefthook_installed: true
+
+pre-commit:
+  jobs:
+    - name: secrets
+      run: >-
+        bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/
+        | betterleaks stdin --git-diff --config .betterleaks.toml --redact --no-banner'
+      fail_text: "This looks private. Take it out, or end the line with betterleaks:allow if it's a false alarm."

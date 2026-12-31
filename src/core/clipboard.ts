@@ -23,7 +23,7 @@ export const clearSecret = () => void Bun.spawnSync(["osascript", "-l", "JavaScr
 /** Copies a secret from 1Password, given its op:// reference, and clears it when macstrap exits. It is never logged. */
 export async function copySecret(reference: string): Promise<boolean> {
   const copied = await succeeds(["sh", "-c", 'set -o pipefail; op read -n "$1" | osascript -l JavaScript -e "$2" >/dev/null', "sh", reference, copy]);
-  record(copied ? "copied a password from 1Password" : "couldn't copy the password from 1Password");
+  record(copied ? "copied a password from 1Password" : "couldn't copy the password from 1Password"); // betterleaks:allow
   if (copied) process.once("exit", clearSecret);
   return copied;
 }
