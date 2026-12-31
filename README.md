@@ -85,6 +85,9 @@ const workLight = defaultProfile.extend("work-light", { exclude: [blender, andro
   way to get it on a Mac.
 - **App Store**: sign in, and turn off asking for a password for free apps. Apple has no command for either, so macstrap
   copies the password from 1Password for you to paste, and clears it afterwards.
+- **Claude and Claude Code**: sign in. Skills and plugins from your account come with it. The Claude app's own settings don't,
+  because it keeps them in the same files as account IDs and sign-in tokens. Claude Code saves its changes to
+  `home/.claude/settings.json`, so check them for private paths before you commit.
 - **Hex**: it dictates while you hold Option. Choose another key if that gets in the way of Option shortcuts.
 - **Tailscale**: turn on its network extension. macstrap opens the page and waits.
 - **Tailscale, ProtonVPN, Granola, Stremio, Chrome, Firefox**: sign in. Your settings come with your account.
