@@ -1,4 +1,5 @@
 import { AndroidStudioFont } from "./settings/android-studio-font.ts";
+import { CodexConfig } from "./settings/codex-config.ts";
 import { JsonSettings } from "./settings/json-settings.ts";
 import { OpenAtLogin } from "./settings/open-at-login.ts";
 import { MacPreference, Preferences } from "./settings/preferences.ts";
@@ -7,7 +8,7 @@ import { SpotlightShortcut } from "./settings/spotlight-shortcut.ts";
 import { XcodeFont } from "./settings/xcode-font.ts";
 
 // How Mac apps are set up. Only what differs from each app's defaults is listed.
-// Apps that keep their settings in a file have it in home/: Rex's shortcuts, iTerm2's profile, VS Code and Zed.
+// Apps that keep their settings in a file have it in home/: Rex's and ChatGPT's shortcuts, iTerm2's profile, VS Code and Zed.
 // Terminals use Hack Nerd Font, and editors use Hack.
 
 /** For apps that update themselves with Sparkle. Also answers the question they ask when first opened. */
@@ -77,6 +78,13 @@ export const t3CodeSettings = [
     ".t3/userdata/client-settings.json",
     { fontFamilyCode: "Hack", fontFamilyTerminal: "Hack Nerd Font" },
     "Hack for code, Hack Nerd Font for its terminal",
+  ),
+];
+// The model isn't here: Codex defaults to OpenAI's newest, and naming one would keep you on it.
+export const codexSettings = [
+  new CodexConfig(
+    { model_reasoning_effort: "xhigh", "desktop.keepRemoteControlAwakeWhilePluggedIn": true },
+    "extra high reasoning, and stay awake for remote control while plugged in",
   ),
 ];
 export const androidStudioSettings = [new AndroidStudioFont("Hack")];

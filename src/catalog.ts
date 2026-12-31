@@ -1,6 +1,6 @@
 import {
-  altTabSettings, amphetamineSettings, androidStudioSettings, hyperkeySettings, iinaSettings, iterm2Settings, raycastSettings,
-  rexSettings, t3CodeSettings, vlcSettings, xcodeSettings,
+  altTabSettings, amphetamineSettings, androidStudioSettings, codexSettings, hyperkeySettings, iinaSettings, iterm2Settings,
+  raycastSettings, rexSettings, t3CodeSettings, vlcSettings, xcodeSettings,
 } from "./app-settings.ts";
 import { onePasswordAgent, onePasswordCommandLine, tailscaleExtension, unrealEngine, xcodeLicence } from "./checkpoints.ts";
 import { accessibility, screenRecording } from "./core/permission.ts";
@@ -58,6 +58,7 @@ export const codex = new OfficialInstaller("codex", {
   binary: ".local/bin/codex",
   updateArgs: ["update"],
   files: [".local/bin/codex", ".local/bin/codex-code-mode-host", ".codex/packages"],
+  settings: codexSettings, // ChatGPT reads the same file.
 });
 export const antigravityCli = new OfficialInstaller("antigravity-cli", {
   name: "Antigravity CLI",
