@@ -1,7 +1,5 @@
 import type { Checkpoint } from "./checkpoint.ts";
-import type { Config } from "./config.ts";
 import type { Permission } from "./permission.ts";
-import type { Report } from "./report.ts";
 import type { Setting } from "./setting.ts";
 
 export interface ProgramOptions {
@@ -53,14 +51,15 @@ export abstract class Program {
   abstract update(): Promise<boolean>;
   abstract uninstall(): Promise<void>;
 
-  async configure(config: Config, report: Report): Promise<void> {
-    for (const setting of this.settings) await report.apply(setting, config);
-  }
-
   /** The path of its .app, if it has one and it's installed. */
   async appPath(): Promise<string | undefined> {
     return undefined;
   }
+}
+
+export async function installedAmong(programs: Program[]): Promise<Set<Program>> {
+  const installed = await Promise.all(programs.map((program) => program.isInstalled()));
+  return new Set(programs.filter((_, index) => installed[index]));
 }
 
 /** An extension or plugin of another program. It is installed after its host, and left out whenever the host is. */

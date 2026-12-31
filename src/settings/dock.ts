@@ -1,7 +1,7 @@
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Program } from "../core/program.ts";
-import { Setting } from "../core/setting.ts";
+import { type Difference, Setting } from "../core/setting.ts";
 import { run } from "../core/shell.ts";
 import { MacPreference, readPlist, restart } from "./preferences.ts";
 
@@ -38,7 +38,11 @@ export class Dock extends Setting {
   }
 
   async isApplied() {
-    const [pinned, others, wanted, ...preferences] = await Promise.all([
+    return (await this.differences()).length === 0;
+  }
+
+  override async differences(): Promise<Difference[]> {
+    const [pinned, others, wantedPaths, ...preferences] = await Promise.all([
       readPlist(domain, "persistent-apps", "xml1"),
       readPlist(domain, "persistent-others", "xml1"),
       this.installedPaths(),
@@ -46,12 +50,15 @@ export class Dock extends Setting {
     ]);
     // Compares file names, because macOS rewrites some paths, such as Safari's.
     const urls = [...(pinned ?? "").matchAll(/<key>_CFURLString<\/key>\s*<string>(.*?)\/?<\/string>/g)];
-    const names = urls.map(([, url]) => basename(decodeURIComponent(url!)));
-    return (
-      Bun.deepEquals(names, wanted.map((path) => basename(path))) &&
-      !others?.includes("<dict>") &&
-      this.preferences.every((preference, index) => preference.matches(preferences[index]))
-    );
+    const here = urls.map(([, url]) => basename(decodeURIComponent(url!), ".app")).join(", ");
+    const wanted = wantedPaths.map((path) => basename(path, ".app")).join(", ");
+    return [
+      ...(here === wanted ? [] : [{ name: "apps", here, wanted }]),
+      ...(others?.includes("<dict>") ? [{ name: "folders and files", here: "some", wanted: "none" }] : []),
+      ...this.preferences
+        .map((preference, index) => ({ name: preference.key, here: preferences[index], wanted: preference.wanted, preference }))
+        .filter(({ preference, here }) => !preference.matches(here)),
+    ];
   }
 
   async apply() {

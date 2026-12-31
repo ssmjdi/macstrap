@@ -1,5 +1,5 @@
 import type { Config } from "../core/config.ts";
-import { Setting } from "../core/setting.ts";
+import { type Difference, Setting } from "../core/setting.ts";
 import { capture, run, succeeds } from "../core/shell.ts";
 
 type Value = boolean | number | string;
@@ -10,6 +10,11 @@ export class MacPreference {
 
   constructor(readonly domain: string, readonly key: string, readonly value: Value, readonly type: "bool" | "int" | "float" | "string") {
     this.id = `${domain} ${key}`;
+  }
+
+  /** The value the way `defaults` prints it. */
+  get wanted(): string {
+    return String(typeof this.value === "boolean" ? Number(this.value) : this.value);
   }
 
   read(): Promise<string | undefined> {
@@ -63,6 +68,13 @@ export class Preferences extends Setting {
   async isApplied() {
     const current = await Promise.all(this.preferences.map((preference) => preference.read()));
     return this.preferences.every((preference, index) => preference.matches(current[index]));
+  }
+
+  override async differences(): Promise<Difference[]> {
+    const current = await Promise.all(this.preferences.map((preference) => preference.read()));
+    return this.preferences
+      .map((preference, index) => ({ name: preference.key, here: current[index], wanted: preference.wanted, matches: preference.matches(current[index]) }))
+      .filter(({ matches }) => !matches);
   }
 
   async apply() {

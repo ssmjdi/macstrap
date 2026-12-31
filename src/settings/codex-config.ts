@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { record } from "../core/log.ts";
-import { Setting } from "../core/setting.ts";
+import { type Difference, Setting } from "../core/setting.ts";
 import { home } from "../core/shell.ts";
 
 const folder = join(home, ".codex");
@@ -59,10 +59,16 @@ export class CodexConfig extends Setting {
   }
 
   async isApplied() {
+    return (await this.differences()).length === 0;
+  }
+
+  override async differences(): Promise<Difference[]> {
     const file = Bun.file(join(folder, "config.toml"));
     const config: any = (await file.exists()) ? Bun.TOML.parse(await file.text()) : {};
     const valueAt = (path: string) => path.split(".").reduce((table, key) => table?.[key], config);
-    return Object.entries(this.values).every(([path, value]) => Bun.deepEquals(valueAt(path), value));
+    return Object.entries(this.values)
+      .filter(([path, value]) => !Bun.deepEquals(valueAt(path), value))
+      .map(([name, value]) => ({ name, here: JSON.stringify(valueAt(name)), wanted: JSON.stringify(value) }));
   }
 
   async apply() {

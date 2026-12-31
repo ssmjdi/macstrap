@@ -2,6 +2,7 @@ import { intro, log, note, outro } from "@clack/prompts";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { add } from "./commands/add.ts";
+import { diff } from "./commands/diff.ts";
 import { permissions } from "./commands/permissions.ts";
 import { preview } from "./commands/preview.ts";
 import { setup } from "./commands/setup.ts";
@@ -19,15 +20,16 @@ const help = `Usage: macstrap [command]
 
   up               Install what's missing, update the rest, and apply settings (default)
   sync             Only apply settings and link config files
+  diff             Show how this Mac's config files and settings differ from the repo's
   status           Show what is and isn't in place
   permissions      Go through the permissions and other steps that only you can do
   setup            Answer the setup questions again
-  add <file>       Move a config file into the repo and link it back
+  add <file>       Copy a config file into the repo and link it back
   uninstall <id>   Remove a program and keep it off this Mac
 
 Options:
   -n, --dry-run    Show what would change, without changing anything
-  -y, --yes        Don't ask for confirmation
+  -y, --yes        Don't ask for confirmation, even to replace a config file (it's backed up)
   -h, --help       Show this help`;
 
 /** Pulls the repo, then starts again if that changed macstrap itself. */
@@ -88,9 +90,12 @@ async function main(): Promise<void> {
       return finish(await up({ yes }));
     case "sync":
       await useLatest();
-      return finish(await sync());
+      return finish(await sync({ yes }));
     case "permissions":
       return finish(await permissions());
+    case "diff":
+      await diff();
+      return outro("Nothing was changed.");
     case "status":
       await status();
       return outro("Nothing was changed.");

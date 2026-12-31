@@ -1,9 +1,9 @@
 import { log, note } from "@clack/prompts";
 import type { Config } from "../core/config.ts";
 import type { Profile } from "../core/profile.ts";
-import type { Program } from "../core/program.ts";
+import { LinkMap, tilde } from "../core/linked-files.ts";
+import { installedAmong, type Program } from "../core/program.ts";
 import { profileFor } from "../profiles.ts";
-import { installedAmong } from "./up.ts";
 
 function table(rows: [string, string][]): string {
   const width = Math.max(...rows.map(([name]) => name.length));
@@ -30,6 +30,8 @@ export async function preview(config: Config, command: "up" | "sync"): Promise<v
       note([...installed].map((program) => program.name).join(", "), `Would update if there is a newer version (${installed.size})`);
     }
   }
+  const files = (await LinkMap.load()).differences();
+  if (files.length) note(files.map(({ target }) => tilde(target)).join("\n"), `Would ask before replacing (${files.length})`);
   const settings = await pendingSettings(config, profile, command === "up" ? programs : [...installed]);
   if (settings.length) note(table(settings.map((setting) => [setting.name, setting.describe(config)])), `Would change (${settings.length})`);
   else log.info("Every setting is already in place.");

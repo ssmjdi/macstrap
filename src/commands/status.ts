@@ -1,7 +1,7 @@
 import { note } from "@clack/prompts";
 import { loadConfig } from "../core/config.ts";
+import { installedAmong } from "../core/program.ts";
 import { profileFor } from "../profiles.ts";
-import { installedAmong } from "./up.ts";
 
 /** Shows what is and isn't in place. Changes nothing. */
 export async function status(): Promise<void> {

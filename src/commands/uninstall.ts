@@ -1,9 +1,8 @@
 import { cancel, confirm, isCancel, log } from "@clack/prompts";
 import { loadConfig, saveLocal } from "../core/config.ts";
-import { ProgramAddon } from "../core/program.ts";
+import { installedAmong, ProgramAddon } from "../core/program.ts";
 import { Report } from "../core/report.ts";
 import { profileFor } from "../profiles.ts";
-import { installedAmong } from "./up.ts";
 
 /** Removes a program, and excludes it on this Mac so that `macstrap up` doesn't bring it back. */
 export async function uninstall(id: string | undefined, { yes, dryRun }: { yes: boolean; dryRun: boolean }): Promise<Report> {

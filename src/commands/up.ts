@@ -2,23 +2,22 @@ import { cancel, confirm, isCancel, log, note } from "@clack/prompts";
 import { userInfo } from "node:os";
 import { isSetUp, loadConfig, type Config } from "../core/config.ts";
 import type { Profile } from "../core/profile.ts";
-import type { Program } from "../core/program.ts";
+import { installedAmong, type Program } from "../core/program.ts";
 import { Report } from "../core/report.ts";
+import type { Setting } from "../core/setting.ts";
 import { unlockSudo } from "../core/sudo.ts";
 import { profileFor } from "../profiles.ts";
+import { LinkedConfigs } from "../settings/linked-configs.ts";
 import { finishByHand } from "./permissions.ts";
+import { review } from "./review.ts";
 import { setup } from "./setup.ts";
 
 const names = (programs: Program[]) => programs.map((program) => program.name).join(", ");
 
-export async function installedAmong(programs: Program[]): Promise<Set<Program>> {
-  const installed = await Promise.all(programs.map((program) => program.isInstalled()));
-  return new Set(programs.filter((_, index) => installed[index]));
-}
-
 /** Installs what's missing, updates what isn't, then applies every setting. */
 export async function up({ yes }: { yes: boolean }): Promise<Report> {
-  if (!isSetUp() && !yes) await setup();
+  const isFirstRun = !isSetUp();
+  if (isFirstRun && !yes) await setup();
   const config = await loadConfig();
   const account = userInfo().username;
   if (account !== config.user.username) log.warn(`This account is ${account}, but the config expects ${config.user.username}.`);
@@ -36,8 +35,11 @@ export async function up({ yes }: { yes: boolean }): Promise<Report> {
       cancel("Stopped before installing or changing anything.");
       process.exit(130);
     }
-    await unlockSudo();
   }
+  // Asked before the long part. A first run only asks about files, because no setting is in place yet.
+  const inUse = [...[...installed].flatMap((program) => program.settings), ...profile.settings];
+  const keep = await review(config, inUse.filter((setting) => !isFirstRun || setting instanceof LinkedConfigs), report, { yes });
+  if (missing.length) await unlockSudo();
 
   for (const { checkpoints } of programs) await checkpoints.first?.reach(report, { unattended: yes });
 
@@ -68,17 +70,17 @@ export async function up({ yes }: { yes: boolean }): Promise<Report> {
   }
 
   const available = programs.filter((program) => !unavailable.has(program));
-  await configure(config, profile, available, report);
+  await configure(config, profile, available, report, keep);
   const unfinished = available.filter((program) => !installed.has(program) || program.checkpoints.last?.canTellWhenDone);
   await finishByHand(unfinished, report, yes);
   return report;
 }
 
-/** Applies the settings of `programs` and the profile. Asks for a password only if one of them needs it. */
-export async function configure(config: Config, profile: Profile, programs: Program[], report: Report): Promise<void> {
-  const adminSettings = [...programs.flatMap((program) => program.settings), ...profile.settings].filter((setting) => setting.admin);
+/** Applies the settings of `programs` and the profile, except those in `keep`. Asks for a password only if one of them needs it. */
+export async function configure(config: Config, profile: Profile, programs: Program[], report: Report, keep: Set<Setting>): Promise<void> {
+  const settings = [...programs.flatMap((program) => program.settings), ...profile.settings].filter((setting) => !keep.has(setting));
+  const adminSettings = settings.filter((setting) => setting.admin);
   const applied = await Promise.all(adminSettings.map((setting) => setting.isApplied(config)));
   if (applied.includes(false)) await unlockSudo();
-  for (const program of programs) await program.configure(config, report);
-  for (const setting of profile.settings) await report.apply(setting, config);
+  for (const setting of settings) await report.apply(setting, config);
 }

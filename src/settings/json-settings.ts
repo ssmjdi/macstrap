@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { Setting } from "../core/setting.ts";
+import { type Difference, Setting } from "../core/setting.ts";
 import { home } from "../core/shell.ts";
 
 /** Sets some keys of an app's JSON settings file, and leaves the rest to the app. */
@@ -19,6 +19,13 @@ export class JsonSettings extends Setting {
   async isApplied() {
     const current = await this.read();
     return Object.entries(this.values).every(([key, value]) => Bun.deepEquals(current[key], value));
+  }
+
+  override async differences(): Promise<Difference[]> {
+    const current = await this.read();
+    return Object.entries(this.values)
+      .filter(([key, value]) => !Bun.deepEquals(current[key], value))
+      .map(([name, value]) => ({ name, here: JSON.stringify(current[name]), wanted: JSON.stringify(value) }));
   }
 
   async apply() {

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { Setting } from "../core/setting.ts";
+import { type Difference, Setting } from "../core/setting.ts";
 import { capture, home, run, succeeds } from "../core/shell.ts";
 
 const file = join(home, ".config/switchblade/overrides.tsv");
@@ -30,8 +30,19 @@ export class SwitchbladeSettings extends Setting {
   }
 
   async isApplied() {
+    return (await this.differences()).length === 0;
+  }
+
+  override async differences(): Promise<Difference[]> {
     const current = (await this.read()).split("\n");
-    return this.rows.every((row) => current.includes(row));
+    const value = (row?: string) => row?.slice(subject(row).length + 1).replaceAll("\t", " ");
+    return this.rows
+      .filter((row) => !current.includes(row))
+      .map((row) => ({
+        name: subject(row).replace("\t", " "),
+        here: value(current.find((other) => subject(other) === subject(row))),
+        wanted: value(row)!,
+      }));
   }
 
   async apply() {
