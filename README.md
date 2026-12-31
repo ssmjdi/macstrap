@@ -80,9 +80,9 @@ const workLight = defaultProfile.extend("work-light", { exclude: [blender, andro
 - **1Password**: sign in, then turn on its SSH agent and command-line access. macstrap opens the page and waits. It can't turn
   them on, because 1Password [undoes changes made from outside](https://support.1password.com/settings-security/). Its autofill shortcut is Cmd+\, which Rex uses to split, so change it
   in 1Password's settings.
-- **Raycast**: macstrap sets its hotkey to Cmd+Space only before Raycast first starts. After that, change it in Raycast.
-- **Switchblade**: it opens with Cmd+Space too, so change that in it or in Raycast. Quit it before you pull changes to its files
-  in `home/`, because it only reads them when it starts and can write over them.
+- **Switchblade**: it opens with Cmd+Space, which macstrap turns off for Spotlight. To use another shortcut, change it in
+  Switchblade. Quit it before you pull changes to its files in `home/`, because it only reads them when it starts and can
+  write over them.
 - **Unreal Engine**: macstrap installs the Epic Games Launcher. Sign in there and choose a version, because Epic offers no other
   way to get it on a Mac.
 - **App Store**: sign in, and turn off asking for a password for free apps. Apple has no command for either, so macstrap

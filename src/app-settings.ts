@@ -64,12 +64,14 @@ export const raycastSettings = [
   new Preferences("Raycast settings", [new MacPreference("com.raycast.macos", "raycast_OnboardingCompleted", true, "bool")], {
     description: "skip the welcome screens",
   }),
-  new SpotlightShortcut(),
+  // Needs SpotlightShortcut, which is in switchbladeSettings. Move that here if Raycast replaces Switchblade.
   new RaycastHotkey(),
 ];
 
-// Its glass style and widgets are in home/. Without a K row, it opens with Cmd+Space if Spotlight doesn't use that.
+// Its glass style and widgets are in home/.
 export const switchbladeSettings = [
+  // Goes first: without a K row, Switchblade opens with Cmd+Space only if Spotlight isn't using that when it starts.
+  new SpotlightShortcut(),
   new SwitchbladeSettings(
     [
       "B\t1", // Menu bar icon

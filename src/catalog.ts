@@ -170,9 +170,10 @@ export const epicGamesLauncher = new DownloadedApp("epic-games-launcher", {
   checkpoints: { last: unrealEngine },
 });
 export const apps = [
-  onePassword, onePasswordCli, raycast, switchblade, vlc, iina, blender, vsCode, zed, androidStudio, chrome, firefox,
-  iterm2, rex, tailscale, protonVpn, hyperkey, altTab, stremio, granola, hex, figma, amphetamine, t3Code, chatGpt, claude,
-  antigravity, epicGamesLauncher,
+  onePassword, onePasswordCli,
+  // raycast, // Off while Switchblade is the launcher. Both open with Cmd+Space, so change one if you turn this back on.
+  switchblade, vlc, iina, blender, vsCode, zed, androidStudio, chrome, firefox, iterm2, rex, tailscale, protonVpn, hyperkey,
+  altTab, stremio, granola, hex, figma, amphetamine, t3Code, chatGpt, claude, antigravity, epicGamesLauncher,
 ];
 
 // Apple's developer apps
