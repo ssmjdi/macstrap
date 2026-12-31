@@ -3,6 +3,9 @@ node_modules/
 macstrap.local.toml
 .repo
 
+# Skills that Claude Code downloads from your claude.ai account.
+home/.agents/skills/synced/
+
 # Switchblade keeps a password and API keys here, and writes temporary files next to the ones that are linked.
 home/.config/switchblade/opencode.password
 home/.config/switchblade/gif.tsv

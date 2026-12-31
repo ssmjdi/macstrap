@@ -8,6 +8,24 @@ dotfiles.root = "{{ config_root }}"
 [dotfile_groups.home]
 root = "home"
 
+# These folders are linked whole, so whatever is created in them lands in the repo.
+[dotfile_groups.home.entries]
+"~/.agents/skills" = { mode = "symlink" }
+"~/.claude/agents" = { mode = "symlink" }
+"~/.claude/commands" = { mode = "symlink" }
+"~/.claude/output-styles" = { mode = "symlink" }
+"~/.claude/rules" = { mode = "symlink" }
+"~/.claude/themes" = { mode = "symlink" }
+"~/.claude/workflows" = { mode = "symlink" }
+"~/.gemini/config/agents" = { mode = "symlink" }
+"~/.gemini/config/rules" = { mode = "symlink" }
+# One set of instructions for every coding agent. Claude Code imports it in home/.claude/CLAUDE.md instead.
+"~/.agents/AGENTS.md" = {}
+"~/.codex/AGENTS.md" = { source = ".agents/AGENTS.md" }
+"~/.gemini/AGENTS.md" = { source = ".agents/AGENTS.md" }
+# Codex and Antigravity read ~/.agents/skills themselves. Claude Code only reads its own folder, which it also syncs into.
+"~/.claude/skills" = { source = ".agents/skills", mode = "symlink-each", exclude = [".gitkeep"] }
+
 [bootstrap]
 dotfile_groups = ["home"]
 
