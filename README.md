@@ -27,13 +27,17 @@ that apps need come together at the end.
 |---|---|
 | `macstrap` | Installs what's missing, updates the rest, and applies every setting |
 | `macstrap sync` | Only applies settings and links config files |
+| `macstrap diff` | Shows how this Mac's config files and settings differ from the repo's |
 | `macstrap status` | Shows what is and isn't in place |
 | `macstrap setup` | Asks the setup questions again |
 | `macstrap permissions` | Goes through the permissions and other steps that only you can do |
-| `macstrap add <file>` | Moves a config file into `home/` and links it back |
+| `macstrap add <file>` | Copies a config file into `home/`, over the version there, and links it back |
 | `macstrap uninstall <id>` | Removes a program and keeps it off this Mac |
 
 Add `--dry-run` to any of them to see what would change. Every command is safe to repeat.
+
+If a config file or setting was changed on this Mac, `macstrap` and `macstrap sync` ask before replacing it. With `--yes` they
+don't ask, but still back up each file to `~/.local/state/mise/dotfiles-backups`. Without a terminal to ask in, they leave it alone.
 
 Each run writes a log of every command, its output and every result to `~/Library/Logs/macstrap/`. `latest.log` is the
 last run, and `bootstrap.log` covers `install.sh`. The newest 30 are kept. They include your name and email, so check
@@ -56,6 +60,23 @@ them before sharing.
 Files in `home/` are linked, not copied, so editing `~/.config/fish/conf.d/aliases.fish` edits this repo. Commit and
 push, then run `macstrap sync` on your other Macs. **This repo is public**: keep secrets out of `home/`, and put private
 SSH hosts in `~/.ssh/config.local`.
+
+Each commit is scanned for passwords, tokens and paths that name your home folder, by
+[Betterleaks](https://github.com/betterleaks/betterleaks) through [Lefthook](https://lefthook.dev). macstrap installs both
+and turns the scan on. The rules are in `.betterleaks.toml`.
+
+### Coding agents
+
+| Put this | Here | Read by |
+|---|---|---|
+| Instructions for every agent | `~/.agents/AGENTS.md` | Claude Code, Codex, Antigravity |
+| Instructions only for Claude Code | `~/.claude/CLAUDE.md`, below the first line | Claude Code |
+| Skills | `~/.agents/skills/<name>/SKILL.md` | Codex and Antigravity straight away, Claude Code after `macstrap sync` |
+| Claude Code's agents, commands, rules, output styles, themes and workflows | Their folders in `~/.claude` | Claude Code |
+| Antigravity's agents and rules | Their folders in `~/.gemini/config` | Antigravity |
+
+These folders are linked whole, so new files in them land in `home/` by themselves. The [AGENTS.md](https://agents.md)
+format only covers projects, so `mise.toml` links the shared file to where each agent looks for it.
 
 ## Adding things
 
@@ -89,7 +110,7 @@ const workLight = defaultProfile.extend("work-light", { exclude: [blender, andro
   copies the password from 1Password for you to paste, and clears it afterwards.
 - **Claude and Claude Code**: sign in. Skills and plugins from your account come with it. The Claude app's own settings don't,
   because it keeps them in the same files as account IDs and sign-in tokens. Claude Code saves its changes to
-  `home/.claude/settings.json`, so check them for private paths before you commit.
+  `home/.claude/settings.json`, so look through them before you commit.
 - **Hex**: it dictates while you hold Option. Choose another key if that gets in the way of Option shortcuts.
 - **Tailscale**: turn on its network extension. macstrap opens the page and waits.
 - **Tailscale, ProtonVPN, Granola, Stremio, Chrome, Firefox**: sign in. Your settings come with your account.
